@@ -1,0 +1,145 @@
+/* Use border-box sizing so padding is included in each element's dimensions. */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  color: #172033;
+  background: #f4f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button {
+  font: inherit;
+}
+
+/* Center the card in the available viewport space. */
+.page {
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at 15% 10%, rgba(196, 221, 255, 0.45), transparent 42%),
+    radial-gradient(ellipse at 90% 85%, rgba(223, 210, 255, 0.38), transparent 38%),
+    #f4f7fb;
+}
+
+/* A quiet card surface with a soft border and shadow. */
+.greeting-card {
+  width: min(100%, 560px);
+  padding: clamp(32px, 8vw, 64px);
+  border: 1px solid rgba(208, 217, 231, 0.8);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 24px 70px rgba(37, 55, 85, 0.1);
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  color: #6254d9;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  letter-spacing: -0.065em;
+  line-height: 1.08;
+}
+
+.subtitle {
+  max-width: 34ch;
+  margin: 18px auto 30px;
+  color: #647087;
+  font-size: clamp(1rem, 2.5vw, 1.125rem);
+  line-height: 1.7;
+}
+
+.greeting-button {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 12px;
+  background: #6254d9;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 650;
+  box-shadow: 0 8px 18px rgba(98, 84, 217, 0.22);
+  transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.greeting-button:hover {
+  transform: translateY(-2px);
+  background: #5143c5;
+  box-shadow: 0 12px 24px rgba(98, 84, 217, 0.3);
+}
+
+.greeting-button:active {
+  transform: translateY(0);
+}
+
+.greeting-button:focus-visible {
+  outline: 3px solid #b8b0ff;
+  outline-offset: 4px;
+}
+
+.greeting-message {
+  margin: 24px 0 0;
+  padding: 14px 16px;
+  border: 1px solid #e6e2ff;
+  border-radius: 12px;
+  background: #f7f6ff;
+  color: #5143a8;
+  line-height: 1.5;
+  animation: appear 180ms ease-out;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .page {
+    padding: 16px;
+  }
+
+  .greeting-card {
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
